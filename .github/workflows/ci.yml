@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bober-lang/setup-bober@v1
+      - run: bober format . && git diff --exit-code
+      - run: bober check .
+      - run: bober test
+  publish:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: registry
+    steps:
+      - uses: bober-lang/setup-bober@v1
+      - run: bober pkg publish "${GITHUB_REF_NAME#v}" https://github.com/${{ github.repository }}/archive/refs/tags/${{ github.ref_name }}.tar.gz
+        env:
+          BOBER_KEY: ${{ secrets.BOBER_KEY }}

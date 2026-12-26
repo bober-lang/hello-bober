@@ -1,0 +1,5 @@
+import { hello } from "./hello-bober"
+
+test "greets by name" {
+	assert hello("Bober") == "Hello Bober!"
+}

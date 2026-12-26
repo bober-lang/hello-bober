@@ -1,0 +1,6 @@
+{
+	"name": "@lab.bober-lang.dev/hello-bober",
+	"bober": "2026-12-25",
+	"description": "Greets you: an example of a package published from CI",
+	"license": "MIT"
+}
